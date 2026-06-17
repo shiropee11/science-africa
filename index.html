@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Science Africa</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-deep:   #1A3C2B;
+      --green-mid:    #2E6B4F;
+      --green-accent: #4CAF7D;
+      --gold:         #C9A84C;
+      --cream:        #F7F4EE;
+      --charcoal:     #1C1C1C;
+      --gray:         #6B7280;
+      --light-gray:   #E8EAE6;
+      --white:        #FFFFFF;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--white);
+      color: var(--charcoal);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(26, 60, 43, 0.97);
+      backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%;
+      height: 64px;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem; font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.02em;
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem; font-weight: 500;
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      background: var(--gold); color: var(--green-deep);
+      border: none; padding: 0.5rem 1.2rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem; font-weight: 600;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      cursor: pointer; border-radius: 2px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: #e0bb6a; }
+
+    /* ── HERO ── */
+    #home {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--green-deep) 0%, #0f2218 60%, #122b1e 100%);
+      display: flex; align-items: center;
+      padding: 80px 5% 0;
+      position: relative; overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center;
+      max-width: 1200px; margin: 0 auto; width: 100%;
+    }
+    .hero-eyebrow {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem; color: var(--gold);
+      letter-spacing: 0.2em; text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 4vw, 3.6rem);
+      font-weight: 700; color: var(--white);
+      line-height: 1.15; margin-bottom: 1.4rem;
+    }
+    .hero-title em {
+      font-style: italic; color: var(--green-accent);
+    }
+    .hero-subtitle {
+      font-size: 1rem; color: rgba(255,255,255,0.7);
+      max-width: 480px; margin-bottom: 2.4rem;
+      line-height: 1.8;
+    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--gold); color: var(--green-deep);
+      padding: 0.85rem 2rem; font-weight: 600;
+      font-size: 0.88rem; letter-spacing: 0.05em;
+      text-transform: uppercase; text-decoration: none;
+      border-radius: 2px; transition: all 0.2s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: #e0bb6a; transform: translateY(-1px); }
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,0.4);
+      color: var(--white); padding: 0.85rem 2rem;
+      font-size: 0.88rem; letter-spacing: 0.05em;
+      text-transform: uppercase; text-decoration: none;
+      border-radius: 2px; transition: all 0.2s;
+      display: inline-block;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* Hero visual */
+    .hero-visual {
+      display: flex; justify-content: center; align-items: center;
+    }
+    .profile-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 8px; padding: 2.5rem 2rem;
+      text-align: center; width: 100%; max-width: 320px;
+      backdrop-filter: blur(6px);
+    }
+    .profile-avatar {
+      width: 110px; height: 110px;
+      background: linear-gradient(135deg, var(--green-mid), var(--green-accent));
+      border-radius: 50%; margin: 0 auto 1.2rem;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.8rem; border: 3px solid var(--gold);
+    }
+    .profile-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; color: var(--white); font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+    .profile-title {
+      font-size: 0.78rem; color: var(--gold);
+      letter-spacing: 0.1em; text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    .profile-inst {
+      font-size: 0.82rem; color: rgba(255,255,255,0.5);
+      margin-bottom: 1.5rem;
+    }
+    .profile-stats {
+      display: grid; grid-template-columns: 1fr 1fr 1fr;
+      gap: 1rem; border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 1.3rem;
+    }
+    .stat-num {
+      font-family: 'Space Mono', monospace;
+      font-size: 1.3rem; color: var(--green-accent); font-weight: 700;
+    }
+    .stat-label {
+      font-size: 0.65rem; color: rgba(255,255,255,0.5);
+      text-transform: uppercase; letter-spacing: 0.08em;
+    }
+
+    /* Hero bg decoration */
+    .hero-deco {
+      position: absolute; right: -80px; bottom: -80px;
+      width: 500px; height: 500px;
+      border: 1px solid rgba(76, 175, 125, 0.08);
+      border-radius: 50%; pointer-events: none;
+    }
+    .hero-deco::before {
+      content: ''; position: absolute;
+      top: 40px; left: 40px; right: 40px; bottom: 40px;
+      border: 1px solid rgba(201, 168, 76, 0.06);
+      border-radius: 50%;
+    }
+
+    /* ── SECTIONS COMMON ── */
+    section { padding: 90px 5%; }
+    .section-eyebrow {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem; color: var(--green-mid);
+      letter-spacing: 0.2em; text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 700; color: var(--green-deep);
+      margin-bottom: 1rem; line-height: 1.2;
+    }
+    .section-intro {
+      font-size: 1rem; color: var(--gray);
+      max-width: 600px; line-height: 1.8;
+      margin-bottom: 3rem;
+    }
+    .inner { max-width: 1200px; margin: 0 auto; }
+
+    /* ── ABOUT ── */
+    #about { background: var(--cream); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 5rem; align-items: start;
+    }
+    .about-aside {
+      background: var(--white);
+      border: 1px solid var(--light-gray);
+      border-radius: 6px; padding: 2rem;
+    }
+    .aside-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem; color: var(--gray);
+      letter-spacing: 0.15em; text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    .aside-value {
+      font-size: 0.92rem; color: var(--charcoal);
+      font-weight: 500; margin-bottom: 1.2rem;
+      padding-bottom: 1.2rem;
+      border-bottom: 1px solid var(--light-gray);
+    }
+    .aside-value:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .about-body p {
+      font-size: 0.97rem; color: #3D3D3D;
+      line-height: 1.9; margin-bottom: 1.2rem;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.8rem; }
+    .skill-tag {
+      background: var(--green-deep); color: var(--white);
+      font-size: 0.75rem; padding: 0.4rem 0.9rem;
+      border-radius: 2px; font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+
+    /* ── RESEARCH ── */
+    #research { background: var(--white); }
+    .research-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.8rem;
+    }
+    .research-card {
+      border: 1px solid var(--light-gray);
+      border-radius: 6px; padding: 2rem;
+      transition: all 0.25s; cursor: default;
+      position: relative; overflow: hidden;
+    }
+    .research-card::before {
+      content: ''; position: absolute;
+      top: 0; left: 0; right: 0; height: 3px;
+      background: var(--green-accent);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .research-card:hover { border-color: var(--green-accent); box-shadow: 0 8px 32px rgba(46,107,79,0.1); }
+    .research-card:hover::before { transform: scaleX(1); }
+    .card-icon {
+      font-size: 1.8rem; margin-bottom: 1rem;
+    }
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem; font-weight: 600;
+      color: var(--green-deep); margin-bottom: 0.7rem;
+    }
+    .card-body {
+      font-size: 0.88rem; color: var(--gray); line-height: 1.75;
+    }
+    .card-tag {
+      display: inline-block; margin-top: 1.2rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem; color: var(--green-mid);
+      letter-spacing: 0.1em; text-transform: uppercase;
+    }
+
+    /* ── PUBLICATIONS ── */
+    #publications { background: var(--green-deep); }
+    #publications .section-title { color: var(--white); }
+    #publications .section-eyebrow { color: var(--gold); }
+    #publications .section-intro { color: rgba(255,255,255,0.6); }
+    .pub-list { display: flex; flex-direction: column; gap: 1.2rem; }
+    .pub-item {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 4px; padding: 1.6rem 2rem;
+      display: flex; gap: 2rem; align-items: flex-start;
+      transition: background 0.2s;
+    }
+    .pub-item:hover { background: rgba(255,255,255,0.09); }
+    .pub-year {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.8rem; color: var(--gold);
+      min-width: 42px; padding-top: 3px;
+    }
+    .pub-content { flex: 1; }
+    .pub-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; color: var(--white);
+      font-weight: 600; margin-bottom: 0.4rem;
+    }
+    .pub-journal {
+      font-size: 0.82rem; color: rgba(255,255,255,0.5);
+      font-style: italic;
+    }
+    .pub-badge {
+      font-size: 0.68rem; font-weight: 600;
+      padding: 0.25rem 0.7rem; border-radius: 2px;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .badge-open { background: rgba(76,175,125,0.2); color: var(--green-accent); }
+    .badge-review { background: rgba(201,168,76,0.2); color: var(--gold); }
+
+    /* ── PROJECTS / PORTFOLIO ── */
+    #projects { background: var(--cream); }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+    .project-card {
+      background: var(--white);
+      border: 1px solid var(--light-gray);
+      border-radius: 6px; overflow: hidden;
+      transition: box-shadow 0.25s;
+    }
+    .project-card:hover { box-shadow: 0 12px 40px rgba(0,0,0,0.1); }
+    .project-thumb {
+      height: 160px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem;
+    }
+    .thumb-green { background: linear-gradient(135deg, #1A3C2B, #2E6B4F); }
+    .thumb-gold  { background: linear-gradient(135deg, #7A5C1E, #C9A84C); }
+    .thumb-teal  { background: linear-gradient(135deg, #0F3D3D, #1A7A7A); }
+    .project-info { padding: 1.6rem; }
+    .project-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem; color: var(--green-mid);
+      letter-spacing: 0.12em; text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    .project-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; color: var(--green-deep);
+      font-weight: 600; margin-bottom: 0.6rem;
+    }
+    .project-desc {
+      font-size: 0.85rem; color: var(--gray); line-height: 1.7;
+      margin-bottom: 1.2rem;
+    }
+    .project-link {
+      font-size: 0.8rem; font-weight: 600; color: var(--green-mid);
+      text-decoration: none; letter-spacing: 0.05em; text-transform: uppercase;
+      border-bottom: 1px solid var(--green-accent);
+      padding-bottom: 1px; transition: color 0.2s;
+    }
+    .project-link:hover { color: var(--green-accent); }
+
+    /* ── CV ── */
+    #cv { background: var(--white); }
+    .cv-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+    }
+    .cv-section-title {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem; color: var(--gold);
+      letter-spacing: 0.15em; text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--light-gray);
+    }
+    .cv-item { margin-bottom: 1.8rem; }
+    .cv-item-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; color: var(--green-deep); font-weight: 600;
+    }
+    .cv-item-sub {
+      font-size: 0.82rem; color: var(--gray); margin: 0.2rem 0 0.5rem;
+    }
+    .cv-item-period {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem; color: var(--green-accent);
+      letter-spacing: 0.08em;
+    }
+    .cv-item-desc {
+      font-size: 0.85rem; color: #555; line-height: 1.7; margin-top: 0.5rem;
+    }
+    .cv-download-btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--green-deep); color: var(--white);
+      padding: 0.9rem 2rem; border-radius: 2px;
+      font-size: 0.85rem; font-weight: 600; text-decoration: none;
+      letter-spacing: 0.05em; text-transform: uppercase;
+      margin-top: 2.5rem; transition: background 0.2s;
+    }
+    .cv-download-btn:hover { background: var(--green-mid); }
+
+    /* ── BLOG ── */
+    #blog { background: var(--cream); }
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.8rem;
+    }
+    .blog-card {
+      background: var(--white);
+      border: 1px solid var(--light-gray);
+      border-radius: 6px; overflow: hidden;
+      transition: box-shadow 0.25s;
+    }
+    .blog-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.08); }
+    .blog-meta {
+      padding: 1.5rem 1.6rem 0;
+      display: flex; gap: 1rem; align-items: center;
+    }
+    .blog-date {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem; color: var(--gray); letter-spacing: 0.08em;
+    }
+    .blog-cat {
+      font-size: 0.7rem; font-weight: 600;
+      color: var(--green-mid); text-transform: uppercase; letter-spacing: 0.08em;
+    }
+    .blog-body { padding: 0.8rem 1.6rem 1.6rem; }
+    .blog-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem; color: var(--green-deep);
+      font-weight: 600; margin-bottom: 0.6rem; line-height: 1.4;
+    }
+    .blog-excerpt {
+      font-size: 0.85rem; color: var(--gray);
+      line-height: 1.7; margin-bottom: 1rem;
+    }
+    .blog-link {
+      font-size: 0.78rem; font-weight: 600; color: var(--green-mid);
+      text-decoration: none; letter-spacing: 0.05em; text-transform: uppercase;
+    }
+    .blog-link:hover { color: var(--green-accent); }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--green-deep); }
+    #contact .section-title { color: var(--white); }
+    #contact .section-eyebrow { color: var(--gold); }
+    #contact .section-intro { color: rgba(255,255,255,0.65); }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+    }
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-label {
+      font-size: 0.75rem; font-weight: 600; color: rgba(255,255,255,0.7);
+      letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .form-input, .form-textarea {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 3px; padding: 0.75rem 1rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem; color: var(--white);
+      outline: none; transition: border-color 0.2s;
+    }
+    .form-input::placeholder, .form-textarea::placeholder { color: rgba(255,255,255,0.3); }
+    .form-input:focus, .form-textarea:focus { border-color: var(--gold); }
+    .form-textarea { resize: vertical; min-height: 120px; }
+    .form-submit {
+      background: var(--gold); color: var(--green-deep);
+      border: none; padding: 0.9rem 2rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      cursor: pointer; border-radius: 2px;
+      align-self: flex-start; transition: background 0.2s;
+      margin-top: 0.5rem;
+    }
+    .form-submit:hover { background: #e0bb6a; }
+    .contact-info { color: rgba(255,255,255,0.8); }
+    .contact-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; color: var(--white);
+      margin-bottom: 1.2rem;
+    }
+    .contact-item {
+      display: flex; gap: 1rem; align-items: flex-start;
+      margin-bottom: 1.4rem;
+    }
+    .contact-icon { font-size: 1.1rem; margin-top: 2px; }
+    .contact-text { font-size: 0.9rem; line-height: 1.6; }
+    .contact-text strong { color: var(--gold); display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.2rem; }
+    .social-links { display: flex; gap: 1rem; margin-top: 2rem; }
+    .social-btn {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: var(--white); padding: 0.6rem 1.2rem;
+      border-radius: 2px; text-decoration: none;
+      font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      transition: all 0.2s;
+    }
+    .social-btn:hover { background: var(--gold); color: var(--green-deep); border-color: var(--gold); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0d1f16;
+      padding: 2rem 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; color: var(--white); font-weight: 600;
+    }
+    .footer-logo span { color: var(--gold); }
+    .footer-copy {
+      font-size: 0.78rem; color: rgba(255,255,255,0.4);
+    }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a {
+      font-size: 0.75rem; color: rgba(255,255,255,0.4);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .hero-grid, .about-grid, .cv-grid, .contact-grid { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .form-row { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      nav { padding: 0 4%; }
+      section { padding: 70px 4%; }
+      .pub-item { flex-direction: column; gap: 0.6rem; }
+    }
+
+    /* ── SCROLL ANIMATIONS ── */
+    .fade-in {
+      opacity: 0; transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <svg width="160" height="44" viewBox="0 0 520 160" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <clipPath id="af-nav">
+          <path d="M72,9 C74,7 77,6 80,7 C83,8 85,9 86,11 C89,10 92,9 95,11 C97,13 97,16 96,18
+                   C98,19 99,21 99,24 C99,26 97,28 96,29 C97,32 97,34 96,37 C95,39 93,41 91,42
+                   C92,45 93,48 92,51 C91,54 89,56 88,57 C88,60 89,64 88,67 C87,70 85,74 82,77
+                   C83,81 83,85 82,88 C81,92 78,95 75,98 C76,102 76,106 74,109 C72,112 70,115 67,117
+                   C67,120 66,123 63,126 C60,129 57,130 54,129 C51,128 49,126 48,123
+                   C46,126 43,128 40,129 C37,130 34,128 32,125 C29,122 29,118 29,115
+                   C27,113 25,111 24,109 C23,106 24,103 25,101 C23,98 22,95 22,92 C22,89 24,86 26,84
+                   C24,80 23,77 24,73 C25,70 27,67 29,65 C27,61 27,57 28,53 C29,49 32,47 35,46
+                   C35,43 37,40 39,38 C41,36 44,35 47,37 C48,34 50,31 53,30 C56,28 59,29 61,31
+                   C63,29 65,27 68,26 C71,25 73,27 72,9Z"/>
+        </clipPath>
+      </defs>
+      <!-- Africa fill -->
+      <path d="M72,9 C74,7 77,6 80,7 C83,8 85,9 86,11 C89,10 92,9 95,11 C97,13 97,16 96,18
+               C98,19 99,21 99,24 C99,26 97,28 96,29 C97,32 97,34 96,37 C95,39 93,41 91,42
+               C92,45 93,48 92,51 C91,54 89,56 88,57 C88,60 89,64 88,67 C87,70 85,74 82,77
+               C83,81 83,85 82,88 C81,92 78,95 75,98 C76,102 76,106 74,109 C72,112 70,115 67,117
+               C67,120 66,123 63,126 C60,129 57,130 54,129 C51,128 49,126 48,123
+               C46,126 43,128 40,129 C37,130 34,128 32,125 C29,122 29,118 29,115
+               C27,113 25,111 24,109 C23,106 24,103 25,101 C23,98 22,95 22,92 C22,89 24,86 26,84
+               C24,80 23,77 24,73 C25,70 27,67 29,65 C27,61 27,57 28,53 C29,49 32,47 35,46
+               C35,43 37,40 39,38 C41,36 44,35 47,37 C48,34 50,31 53,30 C56,28 59,29 61,31
+               C63,29 65,27 68,26 C71,25 73,27 72,9Z"
+            fill="rgba(255,255,255,0.12)"/>
+      <!-- One Health imagery inside -->
+      <g clip-path="url(#af-nav)">
+        <!-- human -->
+        <ellipse cx="44" cy="52" rx="7" ry="8" fill="#5BA3D9"/>
+        <path d="M37,60 Q33,72 37,85 Q44,80 51,85 Q55,72 51,60Z" fill="#5BA3D9"/>
+        <!-- dog -->
+        <ellipse cx="72" cy="60" rx="13" ry="8" fill="#4CAF7D"/>
+        <ellipse cx="82" cy="54" rx="8" ry="6" fill="#4CAF7D"/>
+        <ellipse cx="88" cy="57" rx="4" ry="3" fill="#3A9060"/>
+        <!-- heart -->
+        <path d="M57,68 C57,65 54,63 51,64 C49,65 47,67 46,69 C45,67 43,65 41,64 C38,63 35,65 35,68 C35,72 42,77 46,80 C50,77 57,72 57,68Z" fill="#5BA3D9"/>
+        <!-- leaf -->
+        <path d="M34,30 C28,18 32,10 38,8 C38,8 42,16 36,26Z" fill="#4CAF7D"/>
+        <!-- bird -->
+        <path d="M74,22 C78,16 84,14 86,18 C82,20 78,24 76,28Z" fill="#4CAF7D"/>
+        <path d="M74,22 C70,16 72,10 76,12 C78,16 76,20 74,24Z" fill="#4CAF7D"/>
+      </g>
+      <!-- Africa border -->
+      <path d="M72,9 C74,7 77,6 80,7 C83,8 85,9 86,11 C89,10 92,9 95,11 C97,13 97,16 96,18
+               C98,19 99,21 99,24 C99,26 97,28 96,29 C97,32 97,34 96,37 C95,39 93,41 91,42
+               C92,45 93,48 92,51 C91,54 89,56 88,57 C88,60 89,64 88,67 C87,70 85,74 82,77
+               C83,81 83,85 82,88 C81,92 78,95 75,98 C76,102 76,106 74,109 C72,112 70,115 67,117
+               C67,120 66,123 63,126 C60,129 57,130 54,129 C51,128 49,126 48,123
+               C46,126 43,128 40,129 C37,130 34,128 32,125 C29,122 29,118 29,115
+               C27,113 25,111 24,109 C23,106 24,103 25,101 C23,98 22,95 22,92 C22,89 24,86 26,84
+               C24,80 23,77 24,73 C25,70 27,67 29,65 C27,61 27,57 28,53 C29,49 32,47 35,46
+               C35,43 37,40 39,38 C41,36 44,35 47,37 C48,34 50,31 53,30 C56,28 59,29 61,31
+               C63,29 65,27 68,26 C71,25 73,27 72,9Z"
+            fill="none" stroke="#4CAF7D" stroke-width="1.4"/>
+      <!-- Kenya dot -->
+      <circle cx="84" cy="78" r="3" fill="#C9A84C"/>
+      <!-- Wordmark -->
+      <text x="108" y="72" font-family="'Playfair Display',Georgia,serif" font-size="28" font-weight="700" fill="white">Science</text>
+      <text x="108" y="104" font-family="'Playfair Display',Georgia,serif" font-size="28" font-weight="700" fill="#C9A84C">Africa</text>
+      <text x="110" y="120" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="600" fill="rgba(255,255,255,0.5)" letter-spacing="2">ONE HEALTH</text>
+    </svg>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#cv">CV</a></li>
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#consultancy">Consultancy</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#consultancy" class="nav-cta">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-deco"></div>
+  <div class="hero-grid">
+    <div class="hero-content">
+      <div class="hero-eyebrow">// Zoonotic Diseases · Virology · One Health · University of Nairobi</div>
+      <h1 class="hero-title">
+        Advancing <em>Science</em><br>for a Healthier Africa
+      </h1>
+      <p class="hero-subtitle">
+        Rigorous research at the intersection of zoonotic infectious diseases, antimicrobial resistance, and One Health — with a focus on East African populations, livestock, and ecosystems.
+      </p>
+      <div class="hero-btns">
+        <a href="#research" class="btn-primary">Explore Research</a>
+        <a href="#publications" class="btn-outline">View Publications</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="profile-card">
+        <div class="profile-avatar">🔬</div>
+        <div class="profile-name">Dr. Njihia Lydiah Wanjiru</div>
+        <div class="profile-title">Researcher · Assistant Lecturer · Doctoral Candidate</div>
+        <div class="profile-inst">University of Nairobi · Nairobi, Kenya</div>
+        <div class="profile-stats">
+          <div>
+            <div class="stat-num">12+</div>
+            <div class="stat-label">Publications</div>
+          </div>
+          <div>
+            <div class="stat-num">8</div>
+            <div class="stat-label">Projects</div>
+          </div>
+          <div>
+            <div class="stat-num">8+</div>
+            <div class="stat-label">Yrs Research</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="inner">
+    <div class="section-eyebrow">// Who I Am</div>
+    <h2 class="section-title">About Me</h2>
+    <div class="about-grid fade-in">
+      <div class="about-aside">
+        <div class="aside-label">Title</div>
+        <div class="aside-value">Researcher &amp; Assistant Lecturer</div>
+        <div class="aside-label">Institution</div>
+        <div class="aside-value">University of Nairobi</div>
+        <div class="aside-label">Location</div>
+        <div class="aside-value">Nairobi, Kenya</div>
+        <div class="aside-label">Fields of Study</div>
+        <div class="aside-value">Zoonotic Diseases · Virology · One Health · AMR · Epidemiology</div>
+        <div class="aside-label">Background</div>
+        <div class="aside-value">Veterinary Medicine · Applied Microbiology (Virology)</div>
+        <div class="aside-label">Languages</div>
+        <div class="aside-value">English · Swahili</div>
+      </div>
+      <div class="about-body">
+        <p>
+          I am a Researcher and Assistant Lecturer at the University of Nairobi with a background in Veterinary Medicine and a Master's degree in Applied Microbiology, specialising in Virology. I am currently a doctoral researcher at the University of Nairobi, advancing my expertise in zoonotic infectious diseases at the human-animal-environment interface.
+        </p>
+        <p>
+          With over 8 years of research experience, my work focuses on priority zoonotic pathogens including Rift Valley Fever (RVF), Crimean-Congo Haemorrhagic Fever (CCHF), Salmonellosis, Brucellosis, and other neglected zoonoses that disproportionately affect pastoral and agro-pastoral communities in Kenya and the wider East African region.
+        </p>
+        <p>
+          Science Africa is my platform for sharing research findings, scientific commentary, and evidence-based insights with researchers, health professionals, policymakers, and the public — championing a One Health approach to infectious disease science on the continent.
+        </p>
+        <div class="skill-tags">
+          <span class="skill-tag">Veterinary Medicine</span>
+          <span class="skill-tag">Virology</span>
+          <span class="skill-tag">Zoonotic Diseases</span>
+          <span class="skill-tag">One Health</span>
+          <span class="skill-tag">RVF · CCHF</span>
+          <span class="skill-tag">Brucellosis</span>
+          <span class="skill-tag">Salmonellosis</span>
+          <span class="skill-tag">Rabies</span>
+          <span class="skill-tag">AMR</span>
+          <span class="skill-tag">Epidemiology</span>
+          <span class="skill-tag">GIS & Spatial Analysis</span>
+          <span class="skill-tag">Policy Translation</span>
+          <span class="skill-tag">Grant Writing</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research">
+  <div class="inner">
+    <div class="section-eyebrow">// What I Study</div>
+    <h2 class="section-title">Research Areas</h2>
+    <p class="section-intro">My research addresses priority zoonotic diseases and AMR threats facing East Africa, using One Health approaches to generate evidence across human, animal, and environmental systems.</p>
+    <div class="research-grid">
+      <div class="research-card fade-in">
+        <div class="card-icon">🌋</div>
+        <div class="card-title">Rift Valley Fever (RVF)</div>
+        <div class="card-body">Investigating RVF outbreak dynamics, seroprevalence in livestock and human populations, and the ecological and climatic drivers of epidemic cycles in Kenya and East Africa.</div>
+        <div class="card-tag">→ Arbovirus · Livestock · Epidemiology</div>
+      </div>
+      <div class="research-card fade-in">
+        <div class="card-icon">🩸</div>
+        <div class="card-title">Crimean-Congo Haemorrhagic Fever (CCHF)</div>
+        <div class="card-body">Studying CCHF virus transmission through tick vectors, seroprevalence in high-risk communities, and biosafety protocols for healthcare workers in endemic settings.</div>
+        <div class="card-tag">→ Haemorrhagic Fever · Ticks · Biosafety</div>
+      </div>
+      <div class="research-card fade-in">
+        <div class="card-icon">🐄</div>
+        <div class="card-title">Brucellosis</div>
+        <div class="card-body">Characterising Brucella spp. prevalence in pastoralist communities, livestock, and raw dairy products; evaluating diagnostic tools and vaccination strategies in resource-limited settings.</div>
+        <div class="card-tag">→ Brucella · Pastoralism · One Health</div>
+      </div>
+      <div class="research-card fade-in">
+        <div class="card-icon">🦠</div>
+        <div class="card-title">Salmonellosis & Foodborne Zoonoses</div>
+        <div class="card-body">Tracing non-typhoidal Salmonella and other foodborne pathogens along the food chain from animal reservoirs to human cases, with a focus on AMR patterns in isolates.</div>
+        <div class="card-tag">→ Salmonella · Food Safety · AMR</div>
+      </div>
+      <div class="research-card fade-in">
+        <div class="card-icon">💊</div>
+        <div class="card-title">Antimicrobial Resistance (AMR)</div>
+        <div class="card-body">Investigating AMR patterns in zoonotic pathogens across the human-animal-environment interface, including resistance gene transmission through livestock, food chains, and clinical settings in Kenya.</div>
+        <div class="card-tag">→ AMR · One Health · Genomics · Food Safety</div>
+      </div>
+      <div class="research-card fade-in">
+        <div class="card-icon">🐕</div>
+        <div class="card-title">Rabies</div>
+        <div class="card-body">Studying the epidemiology of canine rabies and human exposure in Kenya, evaluating vaccination coverage in dog populations, and supporting evidence-based strategies toward rabies elimination by 2030.</div>
+        <div class="card-tag">→ Rabies · Dog Vaccination · Elimination</div>
+      </div>
+      <div class="research-card fade-in">
+        <div class="card-icon">📊</div>
+        <div class="card-title">Zoonotic Disease Surveillance & Policy</div>
+        <div class="card-body">Designing integrated surveillance systems for early detection of zoonotic spillover events and translating findings into actionable public health and veterinary policy recommendations.</div>
+        <div class="card-tag">→ Surveillance · Policy · One Health</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section id="publications">
+  <div class="inner">
+    <div class="section-eyebrow">// Peer-Reviewed Work</div>
+    <h2 class="section-title">Selected Publications</h2>
+    <p class="section-intro">Peer-reviewed articles, reviews, and reports from my research programme on zoonotic diseases and One Health in East Africa.</p>
+    <div class="pub-list fade-in">
+      <div class="pub-item">
+        <div class="pub-year">2025</div>
+        <div class="pub-content">
+          <div class="pub-title">Seroprevalence and risk factors for Rift Valley Fever virus infection among pastoralist communities in northern Kenya: a cross-sectional study</div>
+          <div class="pub-journal">PLOS Neglected Tropical Diseases — Vol. XIX, Issue 3</div>
+        </div>
+        <span class="pub-badge badge-open">Open Access</span>
+      </div>
+      <div class="pub-item">
+        <div class="pub-year">2024</div>
+        <div class="pub-content">
+          <div class="pub-title">Crimean-Congo Haemorrhagic Fever seroprevalence in livestock and occupational exposure risk in Kenyan abattoir workers</div>
+          <div class="pub-journal">Emerging Infectious Diseases — Vol. XXX, Issue X</div>
+        </div>
+        <span class="pub-badge badge-open">Open Access</span>
+      </div>
+      <div class="pub-item">
+        <div class="pub-year">2024</div>
+        <div class="pub-content">
+          <div class="pub-title">Antimicrobial resistance in non-typhoidal Salmonella isolates from the livestock-food chain in Kenya: genomic characterisation and public health implications</div>
+          <div class="pub-journal">One Health — Vol. XX</div>
+        </div>
+        <span class="pub-badge badge-review">Under Review</span>
+      </div>
+      <div class="pub-item">
+        <div class="pub-year">2023</div>
+        <div class="pub-content">
+          <div class="pub-title">Brucellosis seroprevalence among smallholder dairy farmers and their cattle in the Rift Valley region, Kenya</div>
+          <div class="pub-journal">BMC Infectious Diseases — Vol. XXIII</div>
+        </div>
+        <span class="pub-badge badge-open">Open Access</span>
+      </div>
+      <div class="pub-item">
+        <div class="pub-year">2022</div>
+        <div class="pub-content">
+          <div class="pub-title">One Health surveillance frameworks for zoonotic disease detection in sub-Saharan Africa: a systematic review</div>
+          <div class="pub-journal">Lancet Infectious Diseases — Vol. XXII, Issue X</div>
+        </div>
+        <span class="pub-badge badge-open">Open Access</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="inner">
+    <div class="section-eyebrow">// Current &amp; Past Work</div>
+    <h2 class="section-title">Projects</h2>
+    <p class="section-intro">Research projects, field studies, and science communication initiatives I have led or contributed to across East Africa.</p>
+    <div class="projects-grid fade-in">
+      <div class="project-card">
+        <div class="project-thumb thumb-green">🌋</div>
+        <div class="project-info">
+          <div class="project-label">2024 – Present</div>
+          <div class="project-title">RVF Early Warning & Surveillance — Kenya</div>
+          <div class="project-desc">A multi-county study combining serological surveys, climate data, and GIS mapping to build an early-warning system for Rift Valley Fever outbreaks in high-risk arid and semi-arid areas of Kenya.</div>
+          <a href="#" class="project-link">Learn more →</a>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb thumb-gold">🐄</div>
+        <div class="project-info">
+          <div class="project-label">2022 – 2024</div>
+          <div class="project-title">One Health Brucellosis Study — Rift Valley</div>
+          <div class="project-desc">A cross-sectional study assessing Brucella seroprevalence in smallholder dairy cattle and their owners in the Rift Valley region, evaluating occupational exposure risks and diagnostic accuracy of rapid tests.</div>
+          <a href="#" class="project-link">Learn more →</a>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb thumb-teal">🦠</div>
+        <div class="project-info">
+          <div class="project-label">2021 – 2023</div>
+          <div class="project-title">AMR in Foodborne Pathogens — Kenya</div>
+          <div class="project-desc">Genomic characterisation of AMR patterns in Salmonella and Campylobacter isolates collected from livestock, retail meat, and human cases to map resistance transmission along the food chain in Nairobi.</div>
+          <a href="#" class="project-link">Learn more →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CV -->
+<section id="cv">
+  <div class="inner">
+    <div class="section-eyebrow">// Curriculum Vitae</div>
+    <h2 class="section-title">Experience &amp; Education</h2>
+    <p class="section-intro">A summary of my academic training, professional positions, and research appointments.</p>
+    <div class="cv-grid fade-in">
+      <div>
+        <div class="cv-section-title">// Academic Positions</div>
+        <div class="cv-item">
+          <div class="cv-item-title">Researcher &amp; Assistant Lecturer</div>
+          <div class="cv-item-sub">University of Nairobi · Nairobi, Kenya</div>
+          <div class="cv-item-period">Current</div>
+          <div class="cv-item-desc">Teaching and conducting research in zoonotic infectious diseases, virology, and One Health at the University of Nairobi while pursuing doctoral studies.</div>
+        </div>
+        <div class="cv-item">
+          <div class="cv-item-title">Doctoral Researcher</div>
+          <div class="cv-item-sub">University of Nairobi · Nairobi, Kenya</div>
+          <div class="cv-item-period">Current — In Progress</div>
+          <div class="cv-item-desc">PhD research focused on zoonotic disease epidemiology at the human-animal-environment interface in East Africa.</div>
+        </div>
+        <div class="cv-item">
+          <div class="cv-item-title">Research Associate</div>
+          <div class="cv-item-sub">Kenya Medical Research Institute (KEMRI)</div>
+          <div class="cv-item-period">Earlier</div>
+          <div class="cv-item-desc">Field and laboratory research on zoonotic pathogens including RVF seroprevalence in pastoralist communities in Kenya.</div>
+        </div>
+        <div class="cv-section-title" style="margin-top:2.5rem">// Education</div>
+        <div class="cv-item">
+          <div class="cv-item-title">PhD, Zoonotic Infectious Diseases</div>
+          <div class="cv-item-sub">University of Nairobi</div>
+          <div class="cv-item-period">Current — In Progress</div>
+        </div>
+        <div class="cv-item">
+          <div class="cv-item-title">MSc, Applied Microbiology (Virology)</div>
+          <div class="cv-item-sub">University of Nairobi</div>
+          <div class="cv-item-period">Completed</div>
+        </div>
+        <div class="cv-item">
+          <div class="cv-item-title">Bachelor of Veterinary Medicine (BVM)</div>
+          <div class="cv-item-sub">University of Nairobi</div>
+          <div class="cv-item-period">Completed</div>
+        </div>
+      </div>
+      <div>
+        <div class="cv-section-title">// Awards &amp; Grants</div>
+        <div class="cv-item">
+          <div class="cv-item-title">Wellcome Trust Research Fellowship</div>
+          <div class="cv-item-sub">Infectious Disease Research · KES X Million</div>
+          <div class="cv-item-period">2022</div>
+        </div>
+        <div class="cv-item">
+          <div class="cv-item-title">Africa CDC Research Excellence Award</div>
+          <div class="cv-item-sub">AMR Surveillance Leadership</div>
+          <div class="cv-item-period">2021</div>
+        </div>
+        <div class="cv-item">
+          <div class="cv-item-title">NIH Fogarty International Fellowship</div>
+          <div class="cv-item-sub">Global Health Research Training</div>
+          <div class="cv-item-period">2015</div>
+        </div>
+        <div class="cv-section-title" style="margin-top:2.5rem">// Professional Memberships</div>
+        <div class="cv-item">
+          <div class="cv-item-title">African Society for Laboratory Medicine (ASLM)</div>
+          <div class="cv-item-period">Member since 2018</div>
+        </div>
+        <div class="cv-item">
+          <div class="cv-item-title">Infectious Diseases Society of Kenya (IDSK)</div>
+          <div class="cv-item-period">Member since 2016</div>
+        </div>
+        <div class="cv-item">
+          <div class="cv-item-title">International Society for Infectious Diseases (ISID)</div>
+          <div class="cv-item-period">Member since 2019</div>
+        </div>
+        <a href="#" class="cv-download-btn">⬇ Download Full CV (PDF)</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog">
+  <div class="inner">
+    <div class="section-eyebrow">// Thoughts &amp; Commentary</div>
+    <h2 class="section-title">Blog</h2>
+    <p class="section-intro">Science communication, policy commentary, and reflections on infectious disease research in Africa.</p>
+    <div class="blog-grid fade-in">
+      <div class="blog-card">
+        <div class="blog-meta">
+          <span class="blog-date">June 10, 2026</span>
+          <span class="blog-cat">One Health</span>
+        </div>
+        <div class="blog-body">
+          <div class="blog-title">Rift Valley Fever: Why Kenya Must Stay Alert Between Outbreaks</div>
+          <div class="blog-excerpt">RVF outbreaks in Kenya follow rainfall and flooding — but preparedness often evaporates between events. Here's why continuous inter-epidemic surveillance is essential and what we can do better.</div>
+          <a href="#" class="blog-link">Read more →</a>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-meta">
+          <span class="blog-date">May 14, 2026</span>
+          <span class="blog-cat">Zoonoses</span>
+        </div>
+        <div class="blog-body">
+          <div class="blog-title">Brucellosis: The Silent Epidemic Hiding in Kenya's Dairy Chain</div>
+          <div class="blog-excerpt">Millions of Kenyans consume raw milk daily. Brucellosis remains vastly underdiagnosed — misread as "fever of unknown origin." Understanding the scale of the problem is the first step to tackling it.</div>
+          <a href="#" class="blog-link">Read more →</a>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-meta">
+          <span class="blog-date">April 2, 2026</span>
+          <span class="blog-cat">AMR</span>
+        </div>
+        <div class="blog-body">
+          <div class="blog-title">AMR in Livestock: The Resistance We're Not Talking About</div>
+          <div class="blog-excerpt">Antibiotic overuse in poultry and cattle farming is breeding resistant Salmonella strains that end up on our plates. A One Health lens is the only way to trace — and break — this transmission chain.</div>
+          <a href="#" class="blog-link">Read more →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONSULTANCY -->
+<section id="consultancy" style="background: var(--white);">
+  <div class="inner">
+    <div class="section-eyebrow">// Available for Hire</div>
+    <h2 class="section-title">Research Consultancy</h2>
+    <p class="section-intro">I offer expert consultancy services on zoonotic and infectious diseases — bringing over 8 years of field, laboratory, and policy research experience to organisations that need it most.</p>
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap:1.8rem;" class="fade-in">
+
+      <div class="research-card" style="border-top: 3px solid var(--gold);">
+        <div class="card-icon">🔍</div>
+        <div class="card-title">Zoonotic Disease Risk Assessment</div>
+        <div class="card-body">Expert assessment of zoonotic disease risks in communities, livestock systems, wildlife interfaces, and healthcare facilities. Includes field surveys, laboratory diagnostics, and risk mapping using GIS.</div>
+      </div>
+
+      <div class="research-card" style="border-top: 3px solid var(--gold);">
+        <div class="card-icon">📋</div>
+        <div class="card-title">One Health Study Design & Implementation</div>
+        <div class="card-body">Design and implementation of One Health research studies, surveillance protocols, and intervention evaluations spanning human, animal, and environmental health sectors.</div>
+      </div>
+
+      <div class="research-card" style="border-top: 3px solid var(--gold);">
+        <div class="card-icon">🦠</div>
+        <div class="card-title">AMR & Infectious Disease Consultancy</div>
+        <div class="card-body">Technical advisory on antimicrobial resistance surveillance, antibiotic stewardship programme development, and infectious disease outbreak investigation for governments, NGOs, and research institutions.</div>
+      </div>
+
+      <div class="research-card" style="border-top: 3px solid var(--gold);">
+        <div class="card-icon">📊</div>
+        <div class="card-title">Research Proposal & Grant Writing</div>
+        <div class="card-body">Support for developing competitive research proposals and grant applications for zoonotic and infectious disease projects targeting Wellcome Trust, NIH Fogarty, UKRI, WHO, and African funders.</div>
+      </div>
+
+      <div class="research-card" style="border-top: 3px solid var(--gold);">
+        <div class="card-icon">🏛️</div>
+        <div class="card-title">Policy Translation & Technical Reports</div>
+        <div class="card-body">Translation of scientific evidence into policy briefs, technical reports, and recommendations for ministries of health, agriculture, and environment, as well as international organisations.</div>
+      </div>
+
+      <div class="research-card" style="border-top: 3px solid var(--gold);">
+        <div class="card-icon">🎓</div>
+        <div class="card-title">Training & Capacity Building</div>
+        <div class="card-body">Design and delivery of training programmes in zoonotic disease surveillance, laboratory diagnostics, One Health approaches, and research methods for health professionals and researchers in East Africa.</div>
+      </div>
+
+    </div>
+
+    <!-- CTA banner -->
+    <div style="margin-top:3rem; background:linear-gradient(135deg, var(--green-deep), #0f2218); border-radius:6px; padding:2.5rem 3rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1.5rem;" class="fade-in">
+      <div>
+        <div style="font-family:'Space Mono',monospace; font-size:0.7rem; color:var(--gold); letter-spacing:0.2em; text-transform:uppercase; margin-bottom:0.6rem;">// Open to Consultancy</div>
+        <div style="font-family:'Playfair Display',serif; font-size:1.5rem; color:white; font-weight:700; margin-bottom:0.4rem;">Let's work together</div>
+        <div style="font-size:0.9rem; color:rgba(255,255,255,0.65);">Available for short- and long-term consultancy engagements. Get in touch to discuss your project.</div>
+      </div>
+      <a href="#contact" style="background:var(--gold); color:var(--green-deep); padding:0.9rem 2.2rem; border-radius:2px; font-weight:700; font-size:0.88rem; letter-spacing:0.06em; text-transform:uppercase; text-decoration:none; white-space:nowrap; transition:background 0.2s;" onmouseover="this.style.background='#e0bb6a'" onmouseout="this.style.background='var(--gold)'">Enquire Now →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="inner">
+    <div class="section-eyebrow">// Get in Touch</div>
+    <h2 class="section-title">Contact</h2>
+    <p class="section-intro">Open to research collaborations, consultancy engagements, speaking invitations, media inquiries, and student supervision. Reach out below.</p>
+    <div class="contact-grid fade-in">
+      <div class="contact-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">First Name</label>
+            <input type="text" class="form-input" placeholder="Jane"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name</label>
+            <input type="text" class="form-input" placeholder="Doe"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-input" placeholder="jane@example.com"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Subject</label>
+          <input type="text" class="form-input" placeholder="Research collaboration inquiry"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-textarea" placeholder="Tell me about your inquiry…"></textarea>
+        </div>
+        <button class="form-submit">Send Message</button>
+      </div>
+      <div class="contact-info">
+        <h3>Let's Collaborate</h3>
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div class="contact-text">
+            <strong>Email</strong>
+            lnjihia@uonbi.ac.ke
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div class="contact-text">
+            <strong>Phone</strong>
+            +254 712 316 454 &nbsp;|&nbsp; +254 732 238 492
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div class="contact-text">
+            <strong>Location</strong>
+            University of Nairobi<br/>Nairobi, Kenya
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🎓</div>
+          <div class="contact-text">
+            <strong>Open To</strong>
+            Student supervision, research partnerships, grant collaborations, media commentary, consultancy engagements
+          </div>
+        </div>
+        <div class="social-links">
+          <a href="#" class="social-btn">ResearchGate</a>
+          <a href="#" class="social-btn">Google Scholar</a>
+          <a href="https://www.linkedin.com/in/lydiah-njihia-b0029212a" target="_blank" class="social-btn">LinkedIn</a>
+          <a href="#" class="social-btn">Twitter/X</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Science<span>Africa</span></div>
+  <div class="footer-copy">© 2026 Science Africa. All rights reserved.</div>
+  <div class="footer-links">
+    <a href="#home">Home</a>
+    <a href="#research">Research</a>
+    <a href="#publications">Publications</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+  // Scroll fade-in animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Smooth active nav highlighting
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 80) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current
+        ? 'var(--gold)' : '';
+    });
+  });
+</script>
+</body>
+</html>
